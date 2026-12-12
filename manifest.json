@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Deadline Extractor",
+  "version": "0.1.0",
+  "description": "Detects deadlines in Gmail, college portals, and WhatsApp Web, and lets you add them to Google Calendar.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://web.whatsapp.com/*"
+      ],
+      "js": ["dateParser.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
